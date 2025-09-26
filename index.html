@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<title>トップページ デモ版</title>
+<style>
+/* カラーパレット */
+:root {
+--main-purple: #f8def2; /* ライラック */
+--accent-pink: #FFf2f2; /* コーラル */
+--background: #F9F9F9; /* オフホワイト */
+}
+
+body {
+margin: 0;
+font-family: 'Arial', sans-serif;
+background-color: var(--background);
+overflow-x: hidden;
+}
+
+/* ヘッダー */
+header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px 40px;
+background-color: var(--main-purple);
+color: #fff;
+}
+
+/* メインビジュアル */
+.hero {
+position: relative;
+height: 70vh;
+background: var(--background);
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-direction:column;
+}
+
+/* 英語タイトルアニメーション */
+.hero h1 {
+position: absolute;
+top: 0;
+left: -100%;
+font-size: 3rem;
+color: var(--main-purple);
+transform: rotate(-2deg);
+animation: slideIn 2s forwards;
+}
+
+@keyframes slideIn {
+to {
+left: 20px;
+top: 20px;
+}
+}
+
+/* キャッチコピー & CTAボタン */
+.hero p {
+font-family: 'Poppins', 'Arial', sans-serif; /* モダンで読みやすいフォント */
+font-size: 3rem; /* 少し大きくして存在感を出す */
+font-weight: 500; /* 適度な太さで読みやすく */
+line-height: 1.4; /* 行間を少し広げて余白感を出す */
+color: #333; /* Hero全体のカラーに合わせる */
+margin: 20px 0; /* 上下の余白でボタンと距離を調整 */
+text-shadow: 1px 1px 2px rgba(0,0,0,0.1); /* 軽く影をつけて浮き上がらせる */
+}
+
+.hero button {
+margin-top: 20px;
+padding: 15px 30px;
+font-size: 1rem;
+background-color: var(--accent-pink);
+border: none;
+border-radius: 25px;
+color: #fff;
+cursor: pointer;
+transition: 0.3s;
+z-index:1;
+}
+
+.hero button:hover {
+background-color: var(--main-purple);
+}
+
+/* 特徴セクション */
+.features {
+display: flex;
+justify-content: space-around;
+margin: 60px 0;
+}
+
+.card {
+width: 28%;
+background: linear-gradient(135deg, var(--main-purple), #C9A6E0);
+color: #fff;
+padding: 25px;
+transform: rotate(-2deg);
+position: relative;
+box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+transition: transform 0.3s;
+}
+
+.card:hover {
+transform: rotate(0deg) translateY(-10px);
+}
+
+/* ギャラリーセクション */
+.gallery {
+position: relative;
+padding: 60px 20px;
+display: flex;
+justify-content: space-around;
+flex-wrap: wrap;
+gap: 20px;
+background: var(--background);
+}
+
+.gallery-item {
+width: 30%;
+height: 200px;
+background-color: var(--accent-pink);
+transform: rotate(-2deg);
+position: relative;
+transition: transform 0.3s;
+box-shadow:0 15px 25px rgba(0,0,0,0.15);/*ホバー時で影を強め*/
+text-align: center;
+}
+
+.gallery-item:hover {
+transform: rotate(0deg) scale(1.05);
+}
+
+/* 波型背景 */
+.wave {
+position: absolute;
+width: 200%;
+height: 120px;
+background: var(--main-purple);
+border-radius: 50%;
+top: -60px;
+left: -50%;
+transform: rotate(-5deg);
+z-index: 0;
+}
+
+/* CTAセクション */
+.cta {
+position: relative;
+text-align: center;
+padding: 80px 20px;
+background-color: var(--main-purple);
+color: #fff;
+}
+
+.cta button {
+padding: 20px 40px;
+font-size: 1.2rem;
+border-radius: 30px;
+border: none;
+cursor: pointer;
+background-color: var(--accent-pink);
+transition: 0.3s;
+}
+
+.cta button:hover {
+background-color: #9a8ed6;
+}
+
+/* フッター */
+footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 40px 20px;
+background-color: var(--background);
+position: relative;
+color:#333;
+letter-spacing:2em;
+}
+
+footer .wave {
+top: -30px;
+left: -50%;
+height: 80px;
+}
+
+
+
+
+
+
+
+
+
+
+/* サイト全体に出す背景ウサギ */
+.rabbit-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: url('usagi.png') center/contain no-repeat;
+  opacity: 0.1; /* 薄めに背景っぽく */
+  transform: translate(-50%, -50%);
+  /*z-index: 1; *//* 全コンテンツの背面 */
+  animation: floatUpDown 8s ease-in-out infinite alternate;
+}
+
+/* フワフワ上下アニメーション */
+@keyframes floatUpDown {
+  0%   { transform: translate(-50%, -50%) translateY(0); }
+  100% { transform: translate(-50%, -50%) translateY(25px); }
+}
+
+.gallery-item h3 {
+font-size: 1.5rem;
+margin-bottom: 10px;
+}
+
+.gallery-item p {
+font-size: 1rem;
+margin-bottom: 15px;
+}
+
+.gallery-item button {
+padding: 10px 20px;
+font-size: 0.9rem;
+border: none;
+border-radius: 25px;
+background-color: #FFf2f2;
+color: #333;
+cursor: pointer;
+transition: 0.3s;
+}
+
+.gallery-item button:hover {
+background-color: #C9A6E0;
+color: #fff;
+}
+</style>
+
+
+
+
+
+
+
+
+
+</style>
+</head>
+<body>
+
+
+  
+
+
+
+
+
+
+
+
+
+
+<header>
+<div><img src="usagi.png" width="70"  height="70" alt="ロゴ"></div>
+<nav>Home | About | Contact</nav>
+</header>
+
+<section class="hero">
+<h1>My Playground</h1>
+<p>Your ideas,unleashed.</p>
+<button>Call to Action</button>
+<div class="rabbit-bg"></div>
+
+
+</section>
+
+<section class="features">
+<div class="card">Feature ワクワク</div>
+<div class="card">Feature 遊び心</div>
+<div class="card">Feature ユニーク</div>
+</section>
+
+<section class="gallery">
+<div class="wave"></div>
+<div class="gallery-item"><h3>Exciting</h3>
+<p>Fun challenges await!</p>
+<button>Play →</button></div>
+<div class="gallery-item"><h3>Playful</h3>
+<p>Try unique digital creations.</p>
+<button>Try →</button></div>
+<div class="gallery-item"><h3>Unique</h3>
+<p>Show your one-of-a-kind style.</p>
+<button>See →</button></div>
+</section>
+
+<section class="cta">
+<h2>Join Us Today</h2>
+<button>Sign Up</button>
+</section>
+
+<footer>
+<div>サイトマップ</div>
+<div><i class="fa-brands fa-instagram"></i>
+<i class="fa-brands fa-tiktok"></i>
+<i class="fa-brands fa-pinterest-p"></i></div>
+<div class="wave"></div>
+</footer>
+
+</body>
+</html>
